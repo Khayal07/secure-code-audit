@@ -1,0 +1,16 @@
+# Bütün mətn faylları həm repoda, həm də iş qovluğunda LF sətir sonu ilə saxlanır
+* text=auto eol=lf
+
+# Binar fayllar: sətir sonu çevrilməsi və diff tətbiq olunmur
+*.db      binary
+*.sqlite  binary
+*.sqlite3 binary
+*.pkl     binary
+*.pickle  binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.pdf     binary
+*.zip     binary
