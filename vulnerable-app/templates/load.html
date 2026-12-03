@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profil</h1>
+{% if exported %}
+  <p>Profilinizin export edilmiş datası (base64 pickle):</p>
+  <textarea rows="4" cols="80" readonly>{{ exported }}</textarea>
+{% endif %}
+<h2>Profil yüklə</h2>
+<form method="post" action="{{ url_for('load_profile') }}">
+  <p><textarea name="data" rows="4" cols="80"></textarea></p>
+  <p><button type="submit">Yüklə</button></p>
+</form>
+{% if error %}<p>{{ error }}</p>{% endif %}
+{% if profile is not none %}
+  <p>Yüklənmiş profil: <code>{{ profile }}</code></p>
+{% endif %}
+{% endblock %}

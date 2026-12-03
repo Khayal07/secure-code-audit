@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Qeydiyyat</h1>
+{% if message %}<p>{{ message }}</p>{% endif %}
+<form method="post">
+  <p>İstifadəçi adı: <input name="username"></p>
+  <p>Parol: <input name="password" type="password"></p>
+  <p><button type="submit">Qeydiyyatdan keç</button></p>
+</form>
+{% endblock %}

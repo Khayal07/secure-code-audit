@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ping / diaqnostika</h1>
+<form method="post">
+  <p>Host: <input name="host" value="{{ host }}"></p>
+  <p><button type="submit">Ping</button></p>
+</form>
+{% if output is not none %}
+<pre>{{ output }}</pre>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <title>Vulnerable App</title>
+</head>
+<body>
+  <p><b>XƏBƏRDARLIQ:</b> bu tətbiq bilərəkdən zəifdir, yalnız lab üçündür.</p>
+  <p>
+    <a href="{{ url_for('index') }}">Ana səhifə</a> |
+    <a href="{{ url_for('login') }}">Login</a> |
+    <a href="{{ url_for('register') }}">Qeydiyyat</a> |
+    <a href="{{ url_for('ping') }}">Ping</a> |
+    <a href="{{ url_for('export_profile') }}">Profil export</a> |
+    <a href="{{ url_for('load_profile') }}">Profil yüklə</a> |
+    <a href="{{ url_for('logout') }}">Çıxış</a>
+  </p>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

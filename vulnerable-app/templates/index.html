@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Vulnerable App</h1>
+{% if user %}
+  <p>Daxil olmusunuz: <b>{{ user.username }}</b> (rol: {{ user.role }})</p>
+{% else %}
+  <p>Daxil olmamısınız.</p>
+{% endif %}
+<ul>
+  <li><a href="{{ url_for('login') }}">Login</a>: SQL injection</li>
+  <li><a href="{{ url_for('ping') }}">Ping</a>: command injection</li>
+  <li><a href="{{ url_for('register') }}">Qeydiyyat</a>: MD5 parol hash</li>
+  <li><a href="{{ url_for('load_profile') }}">Profil yüklə</a>: pickle deserialization</li>
+  <li>Hardcoded SECRET_KEY və debug=True: <code>app.py</code></li>
+</ul>
+{% endblock %}
