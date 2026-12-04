@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Fixed App</h1>
+{% if user %}
+  <p>Daxil olmusunuz: <b>{{ user.username }}</b> (rol: {{ user.role }})</p>
+{% else %}
+  <p>Daxil olmamısınız.</p>
+{% endif %}
+<ul>
+  <li><a href="{{ url_for('login') }}">Login</a>: parametrli SQL sorğusu</li>
+  <li><a href="{{ url_for('ping') }}">Ping</a>: input validation + <code>shell=False</code></li>
+  <li><a href="{{ url_for('register') }}">Qeydiyyat</a>: scrypt parol hash (werkzeug)</li>
+  <li><a href="{{ url_for('load_profile') }}">Profil yüklə</a>: JSON deserialization</li>
+  <li>SECRET_KEY environment-dən, <code>debug=False</code>: <code>app.py</code></li>
+</ul>
+{% endblock %}

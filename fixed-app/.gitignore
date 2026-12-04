@@ -1,0 +1,7 @@
+# Sirlər — heç vaxt commit olunmur (nümunə üçün .env.example var)
+.env
+
+users.db
+__pycache__/
+venv/
+.venv/
