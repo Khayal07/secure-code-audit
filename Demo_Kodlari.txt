@@ -1,0 +1,77 @@
+=====================================================
+ SECURE CODE AUDIT - DEMO KODLARI
+ Her kodun ustunde ne oldugu + hansi slaydda deyilecek yazilib.
+ Terminal 2 her zaman repo kokunde olsun:  cd ~/secure-code-audit
+=====================================================
+
+
+--- HAZIRLIQ (lovheye kecmemisden evvel) ---
+
+[H1] Zeif app-i ise sal - AYRI terminalda qalsin (localhost:5000):
+cd ~/secure-code-audit/vulnerable-app
+python app.py
+
+[H2] 2-ci terminali repo kokune getir (komandalar ucun):
+cd ~/secure-code-audit
+
+
+=====================================================
+ SLAYD 4 : TAPINTI + SUBUT
+=====================================================
+
+[KOD 1] Semgrep - zeif kodu skan et      (netice: 8 tapinti)
+semgrep scan --config p/python --config p/flask vulnerable-app/
+
+[KOD 2] Gitleaks - kodda gizlenmis sirleri tap      (netice: 2 secret)
+gitleaks git -v .
+
+[KOD 3] SQL injection - BRAUZERDE (login sehifesi, USERNAME sahesi)
+        parol ne olsa olar -> login bas -> admin kimi iceri girir
+admin' --
+
+[KOD 4] Command injection - BRAUZERDE (ping sahesi)
+        netice: whoami ciximi gorunur = RCE
+127.0.0.1; whoami; ls
+
+
+=====================================================
+ SLAYD 5 : OZ QAYDALARIM
+=====================================================
+
+[KOD 5] Custom rules - built-in tutmadigini tut   (netice: +3 -> umumi 11)
+semgrep scan --config semgrep-rules/custom-rules.yml vulnerable-app/
+
+
+=====================================================
+ SLAYD 6 : AVTOMATLASDIRMA
+=====================================================
+
+[KOD 6] Duzeldilmis app-i skan et      (netice: 0 tapinti - temiz)
+semgrep scan --config p/python --config p/flask fixed-app/
+
+[KOD 7] (ISTEYE BAGLI) Duzeldilmis app-i brauzerde sina
+        ayri portda ise sal -> localhost:5001 -> admin' -- yaz -> ICERI GIRMIR
+cd ~/secure-code-audit/fixed-app
+flask run --port 5001
+
+
+=====================================================
+ SLAYD 7 : NETICE
+=====================================================
+
+[KOD 8] Hazir HTML report-lari ac - YENIDEN YARATMA, artiq hazirdir
+        (once yoxla:  ls ~/audit-results/)
+xdg-open ~/audit-results/report-before.html
+xdg-open ~/audit-results/report-after.html
+
+
+=====================================================
+ (ISTEYE BAGLI) REPORT-U SIFIRDAN QURMAQ - teqdimatdan EVVEL, canli YOX
+ Ardicil 3 addim, sonra report-before.html acilir:
+ semgrep scan --config p/python --config p/flask --config semgrep-rules/custom-rules.yml --json --output semgrep.json vulnerable-app/
+ gitleaks git --redact --report-format json --report-path gitleaks.json .
+ python3 scripts/generate_report.py --semgrep semgrep.json --gitleaks gitleaks.json --output report-before.html
+=====================================================
+ EGER CLIPBOARD DONSA:
+ killall VBoxClient && VBoxClient --clipboard
+=====================================================
